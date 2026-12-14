@@ -5,13 +5,15 @@ import { formatThaiDate } from '../../utils/thaiDate.js'
 const A4_RATIO = 210 / 297
 const ZOOM_STEPS = [0.5, 0.75, 1, 1.25, 1.5, 2, 2.5, 3]
 const PADDING = 16 // must match .viewer-canvas vertical padding
+const DEFAULT_ZOOM = 2.5
 
 // Shows one visit's scanned pages: a large page that fits the box (zoomable),
 // plus a vertical thumbnail strip overlapping the right edge.
 // Mounted with key={visit.id}, so page and zoom reset when the visit changes.
 function DocumentViewer({ visit }) {
   const [pageIndex, setPageIndex] = useState(0)
-  const [zoom, setZoom] = useState(1)
+  const [zoom, setZoom] = useState(DEFAULT_ZOOM)
+  const [showThumbs, setShowThumbs] = useState(true)
   const [fitHeight, setFitHeight] = useState(0)
   const scrollRef = useRef(null)
 
@@ -41,9 +43,16 @@ function DocumentViewer({ visit }) {
         <span className="viewer-visit">
           {visit.doctor} · {formatThaiDate(visit.date)}
         </span>
+        <button
+          className={showThumbs ? 'viewer-btn viewer-btn-text active' : 'viewer-btn viewer-btn-text'}
+          onClick={() => setShowThumbs((v) => !v)}
+          title={showThumbs ? 'ซ่อน thumbnail' : 'แสดง thumbnail'}
+        >
+          ▤ Thumbnails
+        </button>
       </div>
 
-      <div className="viewer-stage">
+      <div className={showThumbs ? 'viewer-stage' : 'viewer-stage thumbs-hidden'}>
         <div className="viewer-scroll" ref={scrollRef}>
           <div className="viewer-canvas">
             {fitHeight > 0 && (
@@ -54,7 +63,15 @@ function DocumentViewer({ visit }) {
           </div>
         </div>
 
-        <div className="thumb-strip">
+        <button
+          className="thumb-handle"
+          onClick={() => setShowThumbs((v) => !v)}
+          title={showThumbs ? 'ซ่อน thumbnail' : 'แสดง thumbnail'}
+        >
+          {showThumbs ? '›' : '‹'}
+        </button>
+
+        <div className="thumb-strip" aria-hidden={!showThumbs}>
           {docs.map((d, i) => (
             <button
               key={d.id}

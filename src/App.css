@@ -713,6 +713,11 @@
   width: max-content;
   /* Right padding keeps the page clear of the thumbnail strip. */
   padding: 16px 140px 16px 16px;
+  transition: padding-right 0.25s ease;
+}
+
+.thumbs-hidden .viewer-canvas {
+  padding-right: 16px;
 }
 
 .doc-page {
@@ -763,6 +768,10 @@
   font-size: 0.8rem;
 }
 
+.viewer-btn.active {
+  background: var(--primary);
+}
+
 .viewer-zoom {
   min-width: 46px;
   text-align: center;
@@ -801,6 +810,40 @@
   overflow-y: auto;
   background: rgba(20, 20, 20, 0.55);
   backdrop-filter: blur(2px);
+  transition: transform 0.25s ease;
+}
+
+.thumbs-hidden .thumb-strip {
+  transform: translateX(100%);
+  visibility: hidden;
+  transition: transform 0.25s ease, visibility 0s 0.25s;
+}
+
+/* Small tab on the strip's left edge to slide it in/out */
+.thumb-handle {
+  position: absolute;
+  top: 50%;
+  right: 124px;
+  z-index: 4;
+  width: 18px;
+  height: 48px;
+  margin-top: -24px;
+  padding: 0;
+  border: none;
+  border-radius: var(--radius) 0 0 var(--radius);
+  background: rgba(20, 20, 20, 0.7);
+  color: #fff;
+  font-size: 1rem;
+  cursor: pointer;
+  transition: right 0.25s ease;
+}
+
+.thumb-handle:hover {
+  background: var(--primary);
+}
+
+.thumbs-hidden .thumb-handle {
+  right: 0;
 }
 
 .thumb {
