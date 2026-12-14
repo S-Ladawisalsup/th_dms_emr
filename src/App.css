@@ -214,3 +214,139 @@
   background: var(--primary-dark);
   border-color: var(--primary-darker);
 }
+
+/* ---------- Generic page + panel (AdminLTE box) ---------- */
+.page {
+  flex: 1;
+  display: flex;
+  padding: 20px;
+  min-width: 0;
+}
+
+.panel {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  background: #fff;
+  border-radius: var(--radius);
+  border-top: 3px solid var(--primary);
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.12);
+  min-width: 0;
+}
+
+.panel-header {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 10px 16px;
+  border-bottom: 1px solid #f4f4f4;
+}
+
+.panel-header h3 {
+  margin: 0;
+  font-size: 1.1rem;
+  font-weight: 400;
+}
+
+.panel-hint {
+  color: var(--muted);
+  font-size: 0.85rem;
+}
+
+.panel-body {
+  flex: 1;
+  padding: 12px 8px;
+  overflow: auto;
+}
+
+/* ---------- Directory tree ---------- */
+.tree {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.tree-row {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding-top: 5px;
+  padding-bottom: 5px;
+  padding-right: 8px;
+  border-radius: var(--radius);
+  cursor: pointer;
+  user-select: none;
+}
+
+.tree-row:hover {
+  background: #f0f6fa;
+}
+
+.tree-caret {
+  width: 12px;
+  color: var(--muted);
+  font-size: 0.8rem;
+  text-align: center;
+}
+
+.folder-icon {
+  flex-shrink: 0;
+}
+
+.tree-code {
+  font-weight: 500;
+  color: var(--primary-dark);
+}
+
+.tree-root > li > .tree-row .tree-code {
+  font-size: 1.05rem;
+}
+
+.tree-edit {
+  flex: 1;
+  max-width: 420px;
+  padding: 2px 8px;
+  border: 1px solid var(--primary);
+  border-radius: var(--radius);
+  font-size: 0.95rem;
+  font-weight: 300;
+  outline: none;
+}
+
+/* ---------- Right-click context menu ---------- */
+.context-menu {
+  position: fixed;
+  list-style: none;
+  margin: 0;
+  padding: 4px 0;
+  min-width: 170px;
+  background: #fff;
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  box-shadow: 0 6px 12px rgba(0, 0, 0, 0.175);
+  z-index: 20;
+}
+
+.context-menu li {
+  padding: 6px 14px;
+  cursor: pointer;
+  font-size: 0.9rem;
+}
+
+.context-menu li:hover {
+  background: #f4f4f4;
+}
+
+.context-menu li.danger {
+  color: var(--danger);
+}
+
+.context-menu li.disabled {
+  color: #bbb;
+  cursor: not-allowed;
+}
+
+.context-menu li.disabled:hover {
+  background: none;
+}
