@@ -1,9 +1,9 @@
 import { useState } from 'react'
 import { patient } from '../data/patientMock.js'
-
-// Thai date with Buddhist year, e.g. "15 มี.ค. 2522".
-const formatThaiDate = (iso) =>
-  new Date(iso).toLocaleDateString('th-TH', { day: 'numeric', month: 'short', year: 'numeric' })
+import { formatThaiDate } from '../utils/thaiDate.js'
+import { doctors, visits } from '../data/emrMock.js'
+import VisitTree from '../components/emr/VisitTree.jsx'
+import DocumentViewer from '../components/emr/DocumentViewer.jsx'
 
 const ageOf = (iso) => {
   const birth = new Date(iso)
@@ -103,6 +103,9 @@ function PatientProfile({ collapsed, onToggle }) {
 
 function EmrPage() {
   const [collapsed, setCollapsed] = useState(false)
+  // Start on the most recent visit so the viewer is not empty.
+  const [visitId, setVisitId] = useState(visits[0].id)
+  const visit = visits.find((v) => v.id === visitId)
 
   return (
     <div className="page">
@@ -115,9 +118,18 @@ function EmrPage() {
         </div>
         <div className="panel-body emr-body">
           <PatientProfile collapsed={collapsed} onToggle={() => setCollapsed((v) => !v)} />
-          <section className="sub-box emr-main">
-            {/* Reserved for the next step. */}
-          </section>
+          <div className="emr-bottom">
+            <section className="sub-box emr-tree-box">
+              <VisitTree visits={visits} doctors={doctors} selectedId={visitId} onSelect={setVisitId} />
+            </section>
+            <section className="sub-box emr-viewer-box">
+              {visit ? (
+                <DocumentViewer key={visit.id} visit={visit} />
+              ) : (
+                <div className="placeholder">เลือกรายการจากด้านซ้ายเพื่อดูเอกสาร</div>
+              )}
+            </section>
+          </div>
         </div>
       </div>
     </div>

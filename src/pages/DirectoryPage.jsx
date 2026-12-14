@@ -1,5 +1,6 @@
 import { useEffect, useState } from 'react'
 import { initialTree, newId } from '../data/directoryMock.js'
+import { FolderIcon } from '../components/Icons.jsx'
 
 // ---------- Pure tree helpers ----------
 const mapTree = (nodes, fn) =>
@@ -27,18 +28,6 @@ const suggestLabel = (parent) => {
 // Ids of every node that has children (used by "Expand all").
 const allParentIds = (nodes) =>
   nodes.flatMap((n) => (n.children.length ? [n.id, ...allParentIds(n.children)] : []))
-
-function FolderIcon({ open }) {
-  return (
-    <svg className="folder-icon" width="18" height="18" viewBox="0 0 24 24" aria-hidden="true">
-      {open ? (
-        <path d="M3 6a2 2 0 0 1 2-2h4l2 2h8a2 2 0 0 1 2 2v1H7.5a2 2 0 0 0-1.9 1.4L3 18z M6 11h16l-3 9H3z" fill="#f39c12" />
-      ) : (
-        <path d="M3 6a2 2 0 0 1 2-2h4l2 2h8a2 2 0 0 1 2 2v10a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z" fill="#f39c12" />
-      )}
-    </svg>
-  )
-}
 
 function TreeNode({ node, depth, expanded, editingId, onToggle, onContextMenu, onRename, onCancelEdit }) {
   const isOpen = expanded.has(node.id)
