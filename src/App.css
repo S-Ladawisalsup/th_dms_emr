@@ -1110,7 +1110,8 @@
   overflow: auto;
 }
 
-.index-form-body label {
+.index-form-body label,
+.index-form-body .field {
   display: flex;
   flex-direction: column;
   gap: 2px;
@@ -1119,12 +1120,32 @@
   min-width: 0;
 }
 
-.index-form-body label:nth-of-type(3) {
+.index-form-body .field-wide {
   grid-column: span 2;
 }
 
-.index-form-body input,
-.index-form-body select {
+/* MUI Select sized to match the other form inputs */
+.index-form-body .field-select {
+  background: #fff;
+  font-size: 0.88rem;
+}
+
+.index-form-body .field-select .MuiSelect-select {
+  padding-top: 5px;
+  padding-bottom: 5px;
+  min-height: 0;
+  line-height: 1.5;
+}
+
+.index-form-body .field-select .MuiOutlinedInput-notchedOutline {
+  border-color: var(--border);
+}
+
+.select-placeholder {
+  color: #999;
+}
+
+.index-form-body input {
   width: 100%;
   padding: 5px 8px;
   border: 1px solid var(--border);
@@ -1136,8 +1157,7 @@
   outline: none;
 }
 
-.index-form-body input:focus,
-.index-form-body select:focus {
+.index-form-body input:focus {
   border-color: var(--primary);
 }
 

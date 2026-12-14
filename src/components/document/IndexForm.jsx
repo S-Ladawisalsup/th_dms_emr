@@ -1,8 +1,28 @@
 import { useState } from 'react'
+import MenuItem from '@mui/material/MenuItem'
+import Select from '@mui/material/Select'
 
 // Flatten the Directory tree into indented <option>s, e.g. "OPD", "  OPD-01 ...".
 const flatten = (nodes, depth = 0) =>
   nodes.flatMap((n) => [{ id: n.id, code: n.label.split(' ')[0], label: n.label, depth }, ...flatten(n.children, depth + 1)])
+
+// MUI Select with a grey placeholder when nothing is chosen.
+function FieldSelect({ value, onChange, placeholder, labelOf = (v) => v, children }) {
+  return (
+    <Select
+      size="small"
+      fullWidth
+      displayEmpty
+      value={value}
+      onChange={(e) => onChange(e.target.value)}
+      renderValue={(v) => (v === '' ? <span className="select-placeholder">{placeholder}</span> : labelOf(v))}
+      MenuProps={{ slotProps: { paper: { sx: { maxHeight: 320 } } } }}
+      className="field-select"
+    >
+      {children}
+    </Select>
+  )
+}
 
 // Floating form over the full-page viewer for indexing the selected document.
 // Mock only: Save shows a message but does not store anything.
@@ -19,6 +39,12 @@ function IndexForm({ doc, doctors, tree }) {
 
   const indexed = doc.index !== null
   const complete = date && doctor && directory
+
+  // Any edit hides the "saved" note.
+  const edit = (setter) => (value) => {
+    setter(value)
+    setSaved(false)
+  }
 
   const onSubmit = (e) => {
     e.preventDefault()
@@ -54,26 +80,29 @@ function IndexForm({ doc, doctors, tree }) {
             <span>วันที่</span>
             <input type="date" value={date} onChange={(e) => setDate(e.target.value)} />
           </label>
-          <label>
+          <div className="field">
             <span>แพทย์</span>
-            <select value={doctor} onChange={(e) => setDoctor(e.target.value)}>
-              <option value="">— เลือกแพทย์ —</option>
+            <FieldSelect value={doctor} onChange={edit(setDoctor)} placeholder="— เลือกแพทย์ —">
               {doctors.map((d) => (
-                <option key={d} value={d}>{d}</option>
+                <MenuItem key={d} value={d}>{d}</MenuItem>
               ))}
-            </select>
-          </label>
-          <label>
+            </FieldSelect>
+          </div>
+          <div className="field field-wide">
             <span>Directory</span>
-            <select value={directory} onChange={(e) => setDirectory(e.target.value)}>
-              <option value="">— เลือก directory —</option>
+            <FieldSelect
+              value={directory}
+              onChange={edit(setDirectory)}
+              placeholder="— เลือก directory —"
+              labelOf={(id) => options.find((o) => o.id === id)?.label}
+            >
               {options.map((o) => (
-                <option key={o.id} value={o.id}>
-                  {'   '.repeat(o.depth)}{o.label}
-                </option>
+                <MenuItem key={o.id} value={o.id} sx={{ pl: 2 + o.depth * 2 }}>
+                  {o.depth === 0 ? <strong>{o.label}</strong> : o.label}
+                </MenuItem>
               ))}
-            </select>
-          </label>
+            </FieldSelect>
+          </div>
 
           <div className="index-form-actions">
             {saved && <span className="saved-note">✓ บันทึกแล้ว (mock)</span>}
