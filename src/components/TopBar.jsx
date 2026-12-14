@@ -3,6 +3,12 @@ import UserMenu from './UserMenu.jsx'
 
 const MENUS = ['Search', 'EMR', 'Directory', 'Document']
 
+const MOCK_USER = {
+  name: 'นพ. สมชาย ใจดี',
+  employeeId: 'EMP-001234',
+  position: 'แพทย์อายุรกรรม',
+}
+
 function TopBar({ active, onSelect }) {
   return (
     <header className="topbar">
@@ -18,7 +24,7 @@ function TopBar({ active, onSelect }) {
           </button>
         ))}
       </nav>
-      <UserMenu userName="นพ. สมชาย ใจดี" />
+      <UserMenu user={MOCK_USER} />
     </header>
   )
 }

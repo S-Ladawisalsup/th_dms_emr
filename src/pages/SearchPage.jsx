@@ -10,15 +10,17 @@ function SearchPage() {
 
   return (
     <div className="search-page">
-      <form className="search-box" onSubmit={onSubmit}>
-        <input
-          type="text"
-          placeholder="กรอก HN เพื่อค้นหา"
-          value={hn}
-          onChange={(e) => setHn(e.target.value)}
-        />
-        <button type="submit">Search</button>
-      </form>
+      <div className="search-panel">
+        <form className="search-box" onSubmit={onSubmit}>
+          <input
+            type="text"
+            placeholder="กรอก HN เพื่อค้นหา"
+            value={hn}
+            onChange={(e) => setHn(e.target.value)}
+          />
+          <button type="submit">Search</button>
+        </form>
+      </div>
     </div>
   )
 }
