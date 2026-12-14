@@ -2,10 +2,12 @@ import { useState } from 'react'
 import TopBar from './components/TopBar.jsx'
 import SearchPage from './pages/SearchPage.jsx'
 import DirectoryPage from './pages/DirectoryPage.jsx'
+import EmrPage from './pages/EmrPage.jsx'
 import './App.css'
 
 const PAGES = {
   Search: SearchPage,
+  EMR: EmrPage,
   Directory: DirectoryPage,
 }
 

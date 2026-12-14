@@ -387,3 +387,171 @@
 .context-menu li.disabled:hover {
   background: none;
 }
+
+/* ---------- EMR page ---------- */
+.muted {
+  color: var(--muted);
+}
+
+.sub-box {
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  background: #fff;
+  min-height: 0;
+}
+
+/* Fixed-height layout: the panel itself never scrolls on this page. */
+.emr-body {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  padding: 12px;
+  overflow: hidden;
+}
+
+.patient-box {
+  flex: 0 0 30%;
+  display: flex;
+  gap: 16px;
+  padding: 12px;
+  overflow: hidden;
+  cursor: default;
+  user-select: none;
+  transition: flex-basis 0.25s ease;
+}
+
+.patient-box.collapsed {
+  flex-basis: 58px;
+  align-items: center;
+  padding: 8px 12px;
+}
+
+.emr-main {
+  flex: 1;
+}
+
+.patient-photo {
+  height: 100%;
+  max-height: 180px;
+  aspect-ratio: 5 / 6;
+  border-radius: var(--radius);
+  flex-shrink: 0;
+}
+
+.patient-box.collapsed .patient-photo {
+  height: 40px;
+}
+
+.patient-name {
+  font-size: 1.15rem;
+  font-weight: 500;
+  color: var(--primary-dark);
+}
+
+/* Collapsed: one row of key facts */
+.patient-row {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  gap: 24px;
+  white-space: nowrap;
+  overflow: hidden;
+}
+
+.expand-hint {
+  margin-left: auto;
+  color: var(--muted);
+  font-size: 0.8rem;
+}
+
+/* Expanded: three columns of details */
+.patient-detail {
+  flex: 1;
+  display: grid;
+  grid-template-columns: 1fr 1fr 1.3fr;
+  gap: 16px;
+  min-width: 0;
+}
+
+.patient-info {
+  min-width: 0;
+  overflow: hidden;
+}
+
+.fields {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  gap: 2px 12px;
+  margin: 6px 0 0;
+  font-size: 0.9rem;
+}
+
+.fields dd {
+  margin: 0;
+}
+
+.fields-stack {
+  grid-template-columns: 1fr;
+  gap: 2px;
+  margin: 0;
+}
+
+.fields-stack dd {
+  margin-bottom: 6px;
+}
+
+.fields dt,
+.field-label {
+  color: var(--muted);
+  font-size: 0.85rem;
+}
+
+.tag {
+  display: inline-block;
+  padding: 0 8px;
+  margin: 0 4px 2px 0;
+  border-radius: var(--radius);
+  font-size: 0.82rem;
+  font-weight: 400;
+  color: #fff;
+}
+
+.tag-danger {
+  background: var(--danger);
+}
+
+.tag-warning {
+  background: #f39c12;
+}
+
+.vitals-title {
+  font-weight: 400;
+  margin-bottom: 6px;
+}
+
+.vitals-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 6px;
+}
+
+.vital {
+  background: #f4f6f9;
+  border-radius: var(--radius);
+  padding: 4px 8px;
+}
+
+.vital-label {
+  color: var(--muted);
+  font-size: 0.75rem;
+}
+
+.vital-value {
+  font-weight: 400;
+  white-space: nowrap;
+}
+
+.vital-value small {
+  color: var(--muted);
+  font-size: 0.72rem;
+}
