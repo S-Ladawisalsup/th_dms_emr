@@ -44,7 +44,7 @@ function IndexForm({ doc, doctors, tree }) {
           className="index-form-toggle"
           title={minimized ? 'ขยายฟอร์ม' : 'ย่อฟอร์ม'}
         >
-          {minimized ? '▾' : '▴'}
+          {minimized ? '▴' : '▾'}
         </button>
       </div>
 

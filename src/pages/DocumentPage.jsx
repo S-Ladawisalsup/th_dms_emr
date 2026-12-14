@@ -17,6 +17,8 @@ function DocumentPage() {
   // Start on the first un-indexed document: that is the work waiting to be done.
   const [selectedId, setSelectedId] = useState(unindexedDocs[0]?.id ?? null)
   const doc = scannedDocs.find((d) => d.id === selectedId)
+  // Preview border follows the box the document came from: green = indexed, orange = not yet.
+  const tone = doc ? (doc.index ? 'tone-success' : 'tone-warning') : ''
 
   return (
     <div className="page">
@@ -30,7 +32,7 @@ function DocumentPage() {
         <div className="panel-body emr-body">
           <PatientProfile collapsed={collapsed} onToggle={() => setCollapsed((v) => !v)} />
           <div className="doc-bottom">
-            <section className="sub-box doc-viewer-box">
+            <section className={`sub-box doc-viewer-box ${tone}`}>
               {doc ? (
                 <ZoomableViewer
                   key={doc.id}
@@ -43,10 +45,10 @@ function DocumentPage() {
                 <div className="placeholder">เลือก thumbnail เพื่อดูเอกสาร</div>
               )}
             </section>
-            <section className="sub-box doc-indexed-box">
+            <section className="sub-box doc-indexed-box tone-success">
               <IndexedTree tree={initialTree} docs={indexedDocs} selectedId={selectedId} onSelect={setSelectedId} />
             </section>
-            <section className="sub-box doc-unindexed-box">
+            <section className="sub-box doc-unindexed-box tone-warning">
               <UnindexedList docs={unindexedDocs} selectedId={selectedId} onSelect={setSelectedId} />
             </section>
           </div>
