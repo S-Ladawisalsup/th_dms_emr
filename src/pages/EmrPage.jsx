@@ -60,17 +60,17 @@ function PatientProfile({ collapsed, onToggle }) {
         <div className="patient-detail">
           <div className="patient-info">
             <div className="patient-name">{p.name}</div>
-            <dl className="fields">
+            <dl className="fields fields-pairs">
               <dt>HN</dt><dd>{p.hn}</dd>
               <dt>เพศ</dt><dd>{p.gender}</dd>
               <dt>วันเกิด</dt><dd>{dob}</dd>
               <dt>หมู่เลือด</dt><dd>{p.bloodGroup}</dd>
-              <dt>สิทธิการรักษา</dt><dd>{p.rights}</dd>
+              <dt>สิทธิ</dt><dd className="span-3">{p.rights}</dd>
             </dl>
           </div>
 
           <div className="patient-info">
-            <dl className="fields fields-stack">
+            <dl className="fields">
               <dt>โรคประจำตัว</dt>
               <dd><Tags items={p.chronicDiseases} variant="warning" /></dd>
               <dt>แพ้ยา</dt>
@@ -87,10 +87,10 @@ function PatientProfile({ collapsed, onToggle }) {
             <div className="vitals-grid">
               {p.vitalSigns.items.map((v) => (
                 <div key={v.label} className="vital">
-                  <div className="vital-label">{v.label}</div>
-                  <div className="vital-value">
+                  <span className="vital-label">{v.label}</span>
+                  <span className="vital-value">
                     {v.value} <small>{v.unit}</small>
-                  </div>
+                  </span>
                 </div>
               ))}
             </div>

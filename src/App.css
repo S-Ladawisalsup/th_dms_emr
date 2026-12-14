@@ -410,11 +410,11 @@
 }
 
 .patient-box {
-  flex: 0 0 30%;
+  /* 25% of the panel, but never shorter than its content, so nothing is cut off. */
+  flex: 0 0 25%;
   display: flex;
   gap: 16px;
-  padding: 12px;
-  overflow: hidden;
+  padding: 10px 12px;
   cursor: default;
   user-select: none;
   transition: flex-basis 0.25s ease;
@@ -432,7 +432,6 @@
 
 .patient-photo {
   height: 100%;
-  max-height: 180px;
   aspect-ratio: 5 / 6;
   border-radius: var(--radius);
   flex-shrink: 0;
@@ -464,54 +463,61 @@
   font-size: 0.8rem;
 }
 
-/* Expanded: three columns of details */
+/* Expanded: three compact columns of details */
 .patient-detail {
   flex: 1;
   display: grid;
-  grid-template-columns: 1fr 1fr 1.3fr;
-  gap: 16px;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 0.9fr) minmax(0, 1.4fr);
+  gap: 20px;
+  align-content: start;
   min-width: 0;
 }
 
 .patient-info {
   min-width: 0;
-  overflow: hidden;
+}
+
+.patient-info + .patient-info {
+  border-left: 1px solid #f0f0f0;
+  padding-left: 20px;
 }
 
 .fields {
   display: grid;
   grid-template-columns: auto 1fr;
-  gap: 2px 12px;
-  margin: 6px 0 0;
-  font-size: 0.9rem;
+  align-items: baseline;
+  gap: 4px 10px;
+  margin: 0;
+  font-size: 0.88rem;
+}
+
+.fields-pairs {
+  grid-template-columns: auto auto auto 1fr;
+  margin-top: 4px;
 }
 
 .fields dd {
   margin: 0;
+  min-width: 0;
 }
 
-.fields-stack {
-  grid-template-columns: 1fr;
-  gap: 2px;
-  margin: 0;
-}
-
-.fields-stack dd {
-  margin-bottom: 6px;
+.fields .span-3 {
+  grid-column: span 3;
 }
 
 .fields dt,
 .field-label {
   color: var(--muted);
-  font-size: 0.85rem;
+  font-size: 0.82rem;
+  white-space: nowrap;
 }
 
 .tag {
   display: inline-block;
-  padding: 0 8px;
+  padding: 0 7px;
   margin: 0 4px 2px 0;
   border-radius: var(--radius);
-  font-size: 0.82rem;
+  font-size: 0.8rem;
   font-weight: 400;
   color: #fff;
 }
@@ -526,19 +532,24 @@
 
 .vitals-title {
   font-weight: 400;
-  margin-bottom: 6px;
+  font-size: 0.9rem;
+  margin-bottom: 4px;
 }
 
 .vitals-grid {
   display: grid;
-  grid-template-columns: repeat(4, 1fr);
-  gap: 6px;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 4px;
 }
 
 .vital {
+  display: flex;
+  align-items: baseline;
+  gap: 6px;
   background: #f4f6f9;
   border-radius: var(--radius);
-  padding: 4px 8px;
+  padding: 2px 8px;
+  white-space: nowrap;
 }
 
 .vital-label {
@@ -548,10 +559,10 @@
 
 .vital-value {
   font-weight: 400;
-  white-space: nowrap;
+  font-size: 0.9rem;
 }
 
 .vital-value small {
   color: var(--muted);
-  font-size: 0.72rem;
+  font-size: 0.7rem;
 }
