@@ -24,6 +24,10 @@ const suggestLabel = (parent) => {
   return `${code}-${seq} โฟลเดอร์ใหม่`
 }
 
+// Ids of every node that has children (used by "Expand all").
+const allParentIds = (nodes) =>
+  nodes.flatMap((n) => (n.children.length ? [n.id, ...allParentIds(n.children)] : []))
+
 function FolderIcon({ open }) {
   return (
     <svg className="folder-icon" width="18" height="18" viewBox="0 0 24 24" aria-hidden="true">
@@ -117,6 +121,10 @@ function DirectoryPage() {
     }
   }, [menu])
 
+  const expandAll = () => setExpanded(new Set(allParentIds(tree)))
+  // Collapse back to the default view: only the roots open.
+  const collapseAll = () => setExpanded(new Set(tree.map((n) => n.id)))
+
   const toggle = (id) =>
     setExpanded((prev) => {
       const next = new Set(prev)
@@ -158,8 +166,14 @@ function DirectoryPage() {
     <div className="page">
       <div className="panel">
         <div className="panel-header">
-          <h3>Directory</h3>
-          <span className="panel-hint">คลิกเพื่อเปิด/ปิด · คลิกขวาเพื่อจัดการโฟลเดอร์</span>
+          <div className="panel-title">
+            <h3>Directory</h3>
+            <span className="panel-hint">คลิกเพื่อเปิด/ปิด · คลิกขวาเพื่อจัดการโฟลเดอร์</span>
+          </div>
+          <div className="panel-tools">
+            <button className="btn btn-default" onClick={expandAll}>⊞ Expand all</button>
+            <button className="btn btn-default" onClick={collapseAll}>⊟ Collapse all</button>
+          </div>
         </div>
         <div className="panel-body">
           <ul className="tree tree-root">
