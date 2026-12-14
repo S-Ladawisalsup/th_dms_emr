@@ -1124,10 +1124,20 @@
   grid-column: span 2;
 }
 
-/* MUI Select sized to match the other form inputs */
-.index-form-body .field-select {
+/* MUI Select / DatePicker sized to match each other */
+.index-form-body .field-select,
+.index-form-body .field-date .MuiPickersInputBase-root {
   background: #fff;
   font-size: 0.88rem;
+}
+
+.index-form-body .field-date .MuiPickersSectionList-root {
+  padding-top: 5px;
+  padding-bottom: 5px;
+}
+
+.index-form-body .field-date .MuiPickersOutlinedInput-notchedOutline {
+  border-color: var(--border);
 }
 
 .index-form-body .field-select .MuiSelect-select {
@@ -1143,22 +1153,6 @@
 
 .select-placeholder {
   color: #999;
-}
-
-.index-form-body input {
-  width: 100%;
-  padding: 5px 8px;
-  border: 1px solid var(--border);
-  border-radius: var(--radius);
-  background: #fff;
-  color: var(--text);
-  font-size: 0.88rem;
-  font-weight: 300;
-  outline: none;
-}
-
-.index-form-body input:focus {
-  border-color: var(--primary);
 }
 
 .index-form-actions {

@@ -1,6 +1,8 @@
 import { useState } from 'react'
 import MenuItem from '@mui/material/MenuItem'
 import Select from '@mui/material/Select'
+import { DatePicker } from '@mui/x-date-pickers/DatePicker'
+import dayjs from 'dayjs'
 
 // Flatten the Directory tree into indented <option>s, e.g. "OPD", "  OPD-01 ...".
 const flatten = (nodes, depth = 0) =>
@@ -76,10 +78,16 @@ function IndexForm({ doc, doctors, tree }) {
 
       {!minimized && (
         <form className="index-form-body" onSubmit={onSubmit} onChange={() => setSaved(false)}>
-          <label>
+          <div className="field">
             <span>วันที่</span>
-            <input type="date" value={date} onChange={(e) => setDate(e.target.value)} />
-          </label>
+            {/* Shown as พ.ศ. (DD/MM/BBBB); stored as an ISO "YYYY-MM-DD" string. */}
+            <DatePicker
+              className="field-date"
+              value={date ? dayjs(date) : null}
+              onChange={(v) => edit(setDate)(v && v.isValid() ? v.format('YYYY-MM-DD') : '')}
+              slotProps={{ textField: { size: 'small', fullWidth: true } }}
+            />
+          </div>
           <div className="field">
             <span>แพทย์</span>
             <FieldSelect value={doctor} onChange={edit(setDoctor)} placeholder="— เลือกแพทย์ —">
