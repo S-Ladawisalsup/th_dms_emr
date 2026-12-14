@@ -4,22 +4,22 @@
   flex-direction: column;
 }
 
-/* ---------- Top menu bar ---------- */
+/* ---------- Top menu bar (AdminLTE main-header) ---------- */
 .topbar {
   display: flex;
-  align-items: center;
-  gap: 32px;
-  height: 64px;
-  padding: 0 24px;
-  background: #1565c0;
+  align-items: stretch;
+  height: 50px;
+  background: var(--primary);
   color: #fff;
-  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.15);
 }
 
 .logo {
   display: flex;
   align-items: center;
   gap: 10px;
+  padding: 0 15px;
+  background: var(--primary-dark);
+  min-width: 230px;
 }
 
 .logo-text {
@@ -29,46 +29,42 @@
 }
 
 .logo-th {
-  font-weight: 700;
-  font-size: 1rem;
+  font-weight: 500;
+  font-size: 0.95rem;
 }
 
 .logo-en {
-  font-size: 0.75rem;
+  font-size: 0.72rem;
   opacity: 0.85;
 }
 
 .menu {
   display: flex;
-  gap: 4px;
   flex: 1;
 }
 
 .menu-item {
   background: none;
   border: none;
-  color: #dbe9fb;
-  font: inherit;
+  color: #fff;
   font-size: 0.95rem;
-  padding: 8px 16px;
-  border-radius: 6px;
+  font-weight: 400;
+  padding: 0 18px;
   cursor: pointer;
 }
 
 .menu-item:hover {
-  background: rgba(255, 255, 255, 0.12);
-  color: #fff;
+  background: rgba(0, 0, 0, 0.1);
 }
 
 .menu-item.active {
-  background: rgba(255, 255, 255, 0.2);
-  color: #fff;
-  font-weight: 600;
+  background: var(--primary-dark);
 }
 
 /* ---------- User menu ---------- */
 .user-menu {
   position: relative;
+  display: flex;
 }
 
 .user-button {
@@ -78,68 +74,68 @@
   background: none;
   border: none;
   color: #fff;
-  font: inherit;
+  font-weight: 400;
   cursor: pointer;
-  padding: 6px 10px;
-  border-radius: 6px;
+  padding: 0 15px;
 }
 
 .user-button:hover {
-  background: rgba(255, 255, 255, 0.12);
+  background: rgba(0, 0, 0, 0.1);
 }
 
 .avatar {
-  width: 30px;
-  height: 30px;
+  width: 26px;
+  height: 26px;
   border-radius: 50%;
   background: #fff;
-  color: #1565c0;
+  color: var(--primary);
   display: grid;
   place-items: center;
-  font-weight: 700;
+  font-weight: 500;
+  font-size: 0.85rem;
 }
 
 .caret {
-  font-size: 0.75rem;
+  font-size: 0.7rem;
 }
 
 .dropdown {
   position: absolute;
   right: 0;
-  top: calc(100% + 6px);
-  min-width: 160px;
+  top: 100%;
+  min-width: 180px;
   background: #fff;
-  border-radius: 8px;
-  box-shadow: 0 6px 20px rgba(0, 0, 0, 0.15);
-  overflow: hidden;
+  border: 1px solid var(--border);
+  border-radius: 0 0 var(--radius) var(--radius);
+  box-shadow: 0 6px 12px rgba(0, 0, 0, 0.175);
+  padding: 8px;
   z-index: 10;
 }
 
 .dropdown-item {
   width: 100%;
-  text-align: left;
-  background: none;
-  border: none;
-  padding: 10px 16px;
-  font: inherit;
-  color: #c62828;
+  background: #f4f4f4;
+  border: 1px solid #ddd;
+  border-radius: var(--radius);
+  padding: 6px 12px;
+  color: #444;
   cursor: pointer;
 }
 
 .dropdown-item:hover {
-  background: #fdecea;
+  background: #e7e7e7;
 }
 
-/* ---------- Main area ---------- */
+/* ---------- Main area (AdminLTE content-wrapper) ---------- */
 .main {
   flex: 1;
-  background: #e3f2fd;
+  background: var(--content-bg);
   display: flex;
 }
 
 .placeholder {
   margin: auto;
-  color: #5b7a99;
+  color: var(--muted);
   font-size: 1.1rem;
 }
 
@@ -154,32 +150,39 @@
 
 .search-box {
   display: flex;
+  flex-direction: column;
+  gap: 10px;
   width: min(720px, 100%);
-  background: #fff;
-  border-radius: 999px;
-  box-shadow: 0 4px 16px rgba(21, 101, 192, 0.15);
-  overflow: hidden;
 }
 
 .search-box input {
-  flex: 1;
-  border: none;
+  width: 100%;
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  background: #fff;
   outline: none;
-  padding: 16px 24px;
-  font: inherit;
+  padding: 12px 16px;
   font-size: 1.05rem;
+  font-weight: 300;
+}
+
+.search-box input:focus {
+  border-color: var(--primary);
 }
 
 .search-box button {
-  border: none;
-  background: #1565c0;
+  width: 100%;
+  border: 1px solid var(--primary-dark);
+  border-radius: var(--radius);
+  background: var(--primary);
   color: #fff;
-  font: inherit;
-  font-weight: 600;
-  padding: 0 32px;
+  font-size: 1.05rem;
+  font-weight: 400;
+  padding: 10px;
   cursor: pointer;
 }
 
 .search-box button:hover {
-  background: #0d47a1;
+  background: var(--primary-dark);
+  border-color: var(--primary-darker);
 }
