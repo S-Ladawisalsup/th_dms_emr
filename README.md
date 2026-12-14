@@ -1,6 +1,6 @@
 # th_dms_emr
 
-Sample UI (frontend only) for the TH DMS EMR web app, built with React + TypeScript + Vite and deployed to GitHub Pages. All data is mock data.
+Sample UI (frontend only) for the TH DMS EMR web app, built with React (JavaScript) + Vite and deployed to GitHub Pages. All data is mock data.
 
 Live: https://s-ladawisalsup.github.io/th_dms_emr/
 
