@@ -25,7 +25,12 @@ body {
   margin: 0;
 }
 
+/* Form controls do not inherit the page font by default. */
 button,
-input {
+input,
+select,
+option,
+optgroup,
+textarea {
   font-family: inherit;
 }
